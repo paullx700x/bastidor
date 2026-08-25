@@ -1,18 +1,19 @@
 # Bastidor
 
-Observabilidade para agentes de IA: timeline de execução, chamadas de ferramentas, latência, tokens reportados, erros e cancelamento.
+Observabilidade para agentes de IA com **execução real apenas**: timeline de requisições, chamadas de ferramentas, latência medida, tokens reportados pelo provedor, erros e cancelamento.
 
-## Modos
+## Conexão
 
-### Demo local
-Funciona sem modelo e sem custo. Executa ferramentas reais locais (calculadora e relógio) em um fluxo determinístico para demonstrar a UI e a instrumentação.
+O Bastidor exige um endpoint **OpenAI-compatible** real, como Ollama, LM Studio, vLLM ou uma API remota opcional. Não existe modo de demonstração nem resposta simulada.
 
-### Modelo conectado
-Aceita um endpoint **OpenAI-compatible** como Ollama, LM Studio, vLLM ou uma API opcional. O app implementa um loop de tool calling com até 5 rodadas.
+O botão **Testar** consulta `/models`. A execução usa `/chat/completions` e implementa um loop de tool calling com até 5 rodadas.
 
-## Ferramentas
-- `calculator`
-- `clock`
-- `echo`
+## Ferramentas reais
 
-A chave opcional não é persistida. Para modelos locais, o servidor precisa permitir CORS para a origem da página. O identificador do modelo é configurável e depende do runtime/provedor usado.
+- `calculator`: calcula uma expressão aritmética validada localmente;
+- `clock`: lê a data e hora atuais do dispositivo;
+- `echo`: devolve exatamente o texto recebido.
+
+A chave opcional fica somente em memória e não é persistida. Para modelos locais, o servidor precisa permitir CORS para a origem da página.
+
+Se não houver modelo, endpoint, CORS ou conectividade válidos, a interface mostra o erro real em vez de fabricar uma execução.
